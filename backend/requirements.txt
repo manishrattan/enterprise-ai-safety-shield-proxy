@@ -1,0 +1,7 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.2
+azure-identity==1.15.0
+openai==1.6.1
+# In a real enterprise app, you'd include presidio:
+# presidio-analyzer==2.2.353

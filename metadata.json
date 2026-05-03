@@ -1,0 +1,6 @@
+{
+  "name": "Enterprise AI Safety Shield Proxy",
+  "description": "A PII redaction and corporate keyword guard proxy implementation in Python (FastAPI) and Bicep, with an interactive web UI dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
