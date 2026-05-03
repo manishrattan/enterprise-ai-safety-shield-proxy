@@ -21,6 +21,18 @@ class PIIScanner:
             entities_detected.append({"entity_group": "PII", "type": "EMAIL_ADDRESS", "severity": "HIGH"})
         redacted_text = re.sub(email_pattern, '[REDACTED_EMAIL]', redacted_text)
 
+        # SSN Redaction
+        ssn_pattern = r'\b\d{3}-\d{2}-\d{4}\b'
+        if re.search(ssn_pattern, redacted_text):
+            entities_detected.append({"entity_group": "PII", "type": "SSN", "severity": "HIGH"})
+        redacted_text = re.sub(ssn_pattern, '[REDACTED_SSN]', redacted_text)
+
+        # IP Address Redaction
+        ip_pattern = r'\b(?:\d{1,3}\.){3}\d{1,3}\b'
+        if re.search(ip_pattern, redacted_text):
+            entities_detected.append({"entity_group": "PII", "type": "IP_ADDRESS", "severity": "MEDIUM"})
+        redacted_text = re.sub(ip_pattern, '[REDACTED_IP]', redacted_text)
+
         # CC Redaction
         cc_pattern = r'\b(?:\d{4}[ -]?){3}(?=\d{4}\b)\d{4}\b'
         if re.search(cc_pattern, redacted_text):
@@ -41,9 +53,9 @@ class KeywordGuard:
         redacted_text = text
         for word in self.blocklist:
             # Case insensitive exact phrase match
-            pattern = re.compile(rf'\b{word}\b', re.IGNORECASE)
+            pattern = re.compile(rf'\b{re.escape(word)}\b', re.IGNORECASE)
             if pattern.search(redacted_text):
                 entities_detected.append({"entity_group": "INTERNAL", "type": "INTERNAL_PROJECT", "value": word, "severity": "MEDIUM"})
-            redacted_text = pattern.sub(f'[REDACTED_PROJECT]', redacted_text)
+            redacted_text = pattern.sub('[REDACTED_PROJECT]', redacted_text)
             
         return redacted_text, entities_detected

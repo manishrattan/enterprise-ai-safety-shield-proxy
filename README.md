@@ -79,6 +79,11 @@ To build a "Shield" between corporate employees and Generative AI models. The sy
 - **Corporate Guardrails:** A config-driven blocklist of internal codenames (e.g., "Project Titan") that must be masked as `[REDACTED_PROJECT]` before the prompt is forwarded to the LLM.
 - **Sovereignty Rule:** Raw employee input must NEVER be logged to disk or sent to a public AI endpoint.
 
+### 3.1 CEO Assurance Flow
+- **Training-data questions** such as "Will my corporate data leak into the AI training set?" are detected by the proxy.
+- The proxy returns a clear enterprise assurance message instead of forwarding the raw prompt to the model.
+- This ensures the POC explicitly addresses the CEO problem statement while preserving redaction, audit, and sovereignty controls.
+
 ### 4. Security & Compliance
 - **Identity:** All requests must be authenticated via **Microsoft Entra ID**.
 - **Secret Management:** Use Azure Key Vault + Managed Identity. No API keys in code.
